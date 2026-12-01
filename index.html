@@ -217,6 +217,15 @@ header{border-bottom:4px solid #ffcf39;background:var(--nav);box-shadow:0 3px 0 
 .shot-grid figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 /* Menu: duas linhas antes de faltar espaço */
 @media(max-width:1180px) and (min-width:701px){header .wrap{display:grid;grid-template-columns:1fr 42px;gap:8px 12px}.brand{grid-column:1;grid-row:1}.theme{grid-column:2;grid-row:1}nav{grid-column:1/-1;grid-row:2;margin:0;width:100%;overflow-x:auto}}
+
+/* Aviso de navegador de app (Instagram, Facebook, TikTok) */
+.iab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#073e91;color:#fff;border:3px solid #ffce38;border-radius:18px;padding:16px 16px 14px;box-shadow:0 10px 30px #0006;display:grid;gap:10px;font:500 15px/1.45 system-ui,sans-serif}
+.iab b{font-size:17px;color:#ffdb52}
+.iab .btn{background:#ffce38;color:#10375b;justify-self:start;min-height:46px}
+.iab small{color:#d7e6ff;font-size:13px}
+.iab button.x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;width:40px;height:40px}
+.iab.pulse{animation:pulse .6s 2}
+@keyframes pulse{50%{transform:scale(1.03)}}
 </style>
 </head>
 <body>
@@ -303,7 +312,7 @@ header{border-bottom:4px solid #ffcf39;background:var(--nav);box-shadow:0 3px 0 
 <h3>Como jogar</h3>
 <ol class="steps">
 <li><div><b>Baixe um dos APKs</b>Os dois usam o mesmo save.</div></li>
-<li><div><b>Libere a instalação</b>Toque no arquivo. Se o Android pedir, permita "Instalar apps desconhecidos" para o navegador ou o app de arquivos.</div></li>
+<li><div><b>Libere a instalação</b>Se o Chrome avisar que o arquivo pode ser perigoso, toque em "Baixar mesmo assim". Depois toque no arquivo e, se o Android pedir, permita "Instalar apps desconhecidos".</div></li>
 <li><div><b>Abra o Pokémon Cerrado</b>O ícone aparece junto dos outros apps.</div></li>
 <li><div><b>Para atualizar</b>Instale a versão nova por cima. O save continua na pasta "Pokémon Cerrado" do aparelho.</div></li>
 </ol>
@@ -484,6 +493,32 @@ try{await navigator.clipboard.writeText(t);msg.textContent='O envio ainda não e
 }catch(err){msg.textContent='Não deu para enviar agora. Confira a internet e tente de novo.'}
 btn.disabled=false;btn.textContent='Enviar relato'});
 document.getElementById('rep-novo').addEventListener('click',()=>{f.reset();sel.value=sel.value;ok.hidden=true;f.hidden=false;document.getElementById('r-versao').value='19.2'});
+})();
+</script>
+<div class="iab" id="iab" hidden role="alert">
+<button class="x" type="button" id="iab-x" aria-label="Fechar aviso">×</button>
+<b>Abra no navegador para baixar</b>
+<span id="iab-txt">O navegador do Instagram não deixa baixar arquivos.</span>
+<a class="btn" id="iab-btn" href="#">Abrir no navegador</a>
+<small id="iab-alt">Se não abrir, toque nos três pontinhos no canto da tela e escolha "Abrir no navegador".</small>
+</div>
+<script>
+(()=>{const ua=navigator.userAgent||'';
+const inApp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|Bytedance|Snapchat|Twitter|Line\//i.test(ua)||(/Android/.test(ua)&&/; wv\)/.test(ua));
+if(!inApp)return;
+const box=document.getElementById('iab'),btn=document.getElementById('iab-btn');
+const url='https://andrezote1-pixel.github.io/pokemon-cerrado/';
+const android=/Android/.test(ua),ios=/iPhone|iPad|iPod/.test(ua);
+const app=/Instagram/i.test(ua)?'Instagram':/TikTok|musical_ly|Bytedance/i.test(ua)?'TikTok':/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua)?'Facebook':'deste app';
+document.getElementById('iab-txt').textContent='O navegador do '+app+' não deixa baixar arquivos. Abra o site no '+(ios?'Safari':'Chrome')+' e baixe por lá.';
+btn.textContent='Abrir no '+(ios?'Safari':'Chrome');
+if(android)btn.href='intent://andrezote1-pixel.github.io/pokemon-cerrado/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+else if(ios)btn.href='x-safari-'+url;
+else btn.href=url;
+if(ios)document.getElementById('iab-alt').textContent='Se não abrir, toque no botão de compartilhar (ou nos três pontinhos) e escolha "Abrir no Safari".';
+box.hidden=false;
+document.getElementById('iab-x').onclick=()=>{box.hidden=true};
+document.querySelectorAll('a[href*="/releases/download/"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();box.hidden=false;box.classList.remove('pulse');void box.offsetWidth;box.classList.add('pulse')}));
 })();
 </script>
 </body>
