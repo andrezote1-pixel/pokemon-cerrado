@@ -6,7 +6,7 @@ Projeto de fãs, sem fins lucrativos, feito no Tocantins com alunos do IFTO: o h
 
 **Baixar:** veja a [página de versões](https://github.com/andrezote1-pixel/pokemon-cerrado/releases/latest).
 
-- Android: `PokemonCerrado_v19.2.apk` (ou `PokemonCerradoDS_v19.2.apk` para portáteis de duas telas)
+- Android: `PokemonCerrado_v19.2.apk` (ou `PokemonCerradoDS_v19.3.apk` para portáteis de duas telas)
 - iPhone, iPad e PC: `PokemonCerrado_v19.2.gba` (abra no Delta ou no mGBA)
 
 Tradução e adaptação: Prof. Me. André Gonzaga Aires. Hack base: SoulGold (GBA). Motor: pokeemerald-expansion.
